@@ -1,0 +1,18 @@
+<RCC>
+    <qresource prefix="/icons">
+        <file>../resources/icons/bot_icon.png</file>
+        <file>../resources/icons/reload.png</file>
+        <file>../resources/icons/bin.png</file>
+        <file>../resources/icons/plus.png</file>
+        <file>../resources/icons/pause.png</file>
+        <file>../resources/icons/settings.png</file>
+        <file>../resources/icons/minimize.png</file>
+        <file>../resources/icons/maximize.png</file>
+        <file>../resources/icons/close.png</file>
+        <file>../resources/icons/download.png</file>
+        <file>../resources/icons/info_yellow.png</file>
+        <file>../resources/icons/clock_gray.png</file>
+        <file>../resources/icons/edit.png</file>
+        <file>../resources/icons/default_icon.png</file> <!-- Default fallback -->
+    </qresource>
+</RCC>

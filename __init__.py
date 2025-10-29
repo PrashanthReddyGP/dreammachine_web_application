@@ -1,0 +1,3 @@
+## USE THIS FILE FOR JUST IMPORTING CONTENTS OF THE FOLDER ##
+
+from . import main

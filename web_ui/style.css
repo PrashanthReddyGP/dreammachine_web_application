@@ -1,0 +1,287 @@
+:root {
+    --primary-bg: #1e1e1e;
+    --secondary-bg: #2a2a2a;
+    --tertiary-bg: #333333;
+    --quaternary-bg: #272727;
+    --text-primary: #e0e0e0;
+    --text-secondary: #b0b0b0;
+    --accent-color: #007bff;
+    --green-positive: #24ca4b;
+    --red-negative: #dc3545;
+    --blue-buy: #007bff;
+    --orange-sell: #fd7e14;
+    --border-color: #444444;
+    --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --status-active-bg: rgba(40, 167, 69, 0.15); /* Slightly more subtle */
+    --status-paused-bg: rgba(7, 156, 255, 0.15);
+    --status-error-bg: rgba(220, 53, 69, 0.15);
+    --status-backtesting-bg: rgba(0, 123, 255, 0.15);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-family); background-color: var(--primary-bg); color: var(--text-primary); font-size: 14px; overflow: hidden; }
+.app-container { width: 100vw; height: 100vh; background-color: var(--secondary-bg); display: flex; flex-direction: column; overflow: hidden; }
+
+/* TOP BAR */
+.top-bar { display: flex; justify-content: space-between; align-items: center; padding: 2px 20px; background-color: var(--tertiary-bg); border-bottom: 1px solid var(--border-color); flex-shrink: 0; }
+.logo-section { display: flex; align-items: center; }
+.logo-icon { width: 24px; height: 24px; margin-right: 8px; border-radius: 4px; object-fit: contain; display: block; }
+.logo-section h1 { font-size: 1.2em; margin-right: 10px; font-weight: 600; letter-spacing: 1px; }
+.online-status { background-color: var(--green-positive); color: white; padding: 3px 8px; border-radius: 10px; font-size: 0.7em; font-weight: bold; text-transform: uppercase; }
+.workspace-controls { display: flex; align-items: center; }
+.workspace-controls .icon-button { margin-left: 10px; font-size: 1.4em; padding: 3px; }
+.workspace-controls .icon-button.saved-indicator { color: var(--green-positive); animation: pulse-green 1.5s ease-out; }
+@keyframes pulse-green { 0% { transform: scale(1); } 50% { transform: scale(1.2); } 100% { transform: scale(1); } }
+
+/* CONTENT WRAPPER */
+.content-wrapper { display: flex; flex-direction: column; flex-grow: 1; overflow: hidden; }
+.main-content-panels { display: flex; flex-basis: 40%; min-height: 470px; overflow: hidden; }
+.panel { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+.panel-header { 
+    display: flex; justify-content: space-between; align-items: center; 
+    background-color: var(--quaternary-bg); padding: 15px 20px 0px 20px; flex-shrink: 0; 
+}
+.panel-header h1 { 
+    font-size: 1.5em; font-weight: 700; color: var(--text-primary); 
+}
+.panel > .panel-content-scrollable > .api-configuration > h2 { 
+    font-size: 1.3em; font-weight: 600; color: var(--text-primary); 
+}
+.panel > .subtitle { 
+    font-size: 0.75em; color: var(--text-secondary); 
+    background-color: var(--quaternary-bg); padding: 0 0 20px 20px; ; 
+}
+.panel-divider { border: 0; border-top: 1px solid var(--border-color); flex-shrink: 0; }
+.panel-content-scrollable { overflow-y: auto; flex-grow: 1; padding: 15px 20px 20px 20px; }
+.panel > ul.panel-content-scrollable { padding: 15px 0 20px 0; }
+.panel > ul.panel-content-scrollable li { padding: 0 20px; }
+
+.icon-button:hover:not(:disabled),
+.dashboard-control-btn:hover:not(:disabled) {
+    opacity: 0.9; /* Example hover effect */
+}
+
+.bold-text {
+    font-weight: 600; /* Make text bold */
+}
+
+/* Scrollbar Styling (for Webkit browsers like Chrome, Edge, Safari) */
+::-webkit-scrollbar {
+    width: 10px; /* Width of the vertical scrollbar */
+    height: 10px; /* Height of the horizontal scrollbar */
+}
+
+::-webkit-scrollbar-track {
+    background: var(--secondary-bg); /* Color of the scrollbar track */
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--tertiary-bg); /* Color of the scrollbar thumb */
+    border-radius: 5px;
+    border: 2px solid var(--secondary-bg); /* Adds a border around the thumb */
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+    background: var(--border-color); /* Color when hovering over the thumb */
+}
+
+/* Scrollbar Styling (for Firefox) */
+/* Note: Firefox styling is less flexible than Webkit */
+* {
+    scrollbar-width: thin; /* "auto" or "thin" */
+    scrollbar-color: var(--tertiary-bg) var(--secondary-bg); /* thumb color track color */
+}
+
+/* Panel Resizing Specific Styles */
+.left-panel { flex-grow: 1; min-width: 500px; max-width: 600px; }
+.middle-panel { flex-grow: 1; min-width: 300px; max-width: 600px; } /* Adjusted for potentially wider cards */
+.right-panel { flex-grow: 1; min-width: 500px; }
+.resizer { background-color: var(--border-color); z-index: 10; transition: background-color 0.2s ease; }
+.resizer:hover, .resizer.resizing { background-color: var(--accent-color); }
+.vertical-resizer { flex-basis: 6px; flex-shrink: 0; flex-grow: 0; cursor: col-resize; }
+.horizontal-resizer { height: 6px; width: 100%; flex-shrink: 0; cursor: row-resize; }
+
+/* API Configuration and other component styles */
+.api-configuration { margin-bottom: 20px; margin-top: 0; padding-left: 10px;}
+.api-configuration h2 { font-size: 1.1em; margin-bottom: 15px; color: var(--text-primary); font-weight: 500; }
+.input-group { margin-bottom: 15px; margin-top: 10px; padding-left: 20px;}
+.input-group label { display: block; font-size: 0.85em; margin-bottom: 10px; color: var(--text-secondary); }
+.input-group input[type="password"], .input-group input[type="text"] { width: 100%; padding: 8px 10px; background-color: var(--tertiary-bg); border: 1px solid var(--border-color); color: var(--text-primary); border-radius: 4px; font-size: 0.9em; }
+.input-with-icon { position: relative; display: flex; align-items: center; }
+.input-with-icon input { padding-right: 35px; }
+.icon-button { background: none; border: none; color: var(--text-secondary); cursor: pointer; font-size: 1.2em; padding: 5px; } /* General icon button */
+.input-with-icon .icon-button { position: absolute; right: 5px; top: 50%; transform: translateY(-50%); } /* Specific to input */
+.icon-button:hover { color: var(--accent-color); }
+.balance-overview { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding-top: 20px; padding-left: 20px; border-top: 1px solid var(--border-color); }
+.balance-item .label { display: block; font-size: 0.8em; color: var(--text-secondary); }
+.balance-item .value.amount { font-size: 2.3em; font-weight: 700; color: var(--text-primary); }
+.balance-item .value.pnl-positive { color: var(--green-positive); }
+.balance-item .value.pnl-negative { color: var(--red-negative); }
+.pnl-positive {
+    color: var(--green-positive, #28a745);
+}
+
+.pnl-negative {
+    color: var(--red-negative, #dc3545);
+}
+/* Strategies Panel & Cards - COMPACT DESIGN */
+.strategies-container {
+    /* No flex needed if cards stack vertically */
+}
+
+.strategy-card {
+    background-color: var(--tertiary-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 12px 15px; /* Reduced padding */
+    margin-bottom: 12px; 
+    box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+    display: flex; /* Use flex for internal layout */
+    flex-direction: column; /* Stack content vertically */
+    gap: 8px; /* Space between main sections of the card */
+}
+
+.strategy-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start; /* Align items to the top */
+}
+
+.strategy-card-top-left h3 { /* Strategy Name */
+    font-size: 1.05em;
+    font-weight: 600;
+    margin: 0 0 2px 0; /* Small margin below name */
+    color: var(--text-primary);
+}
+
+.strategy-card-top-left .strategy-asset { /* Asset directly under name */
+    font-size: 0.8em;
+    color: var(--text-secondary);
+}
+.strategy-card-top-right { /* For PnL and Last Trade */
+    text-align: right;
+    font-size: 0.85em;
+}
+.strategy-card-top-right .strategy-pnl{
+    font-size: 1.2em;
+    font-weight: 800;
+}
+.strategy-card-top-right .strategy-pnl.pnl-positive {
+    color: var(--green-positive);
+}
+.strategy-card-top-right .strategy-pnl.pnl-negative {
+    color: var(--red-negative);
+}
+.strategy-card-top-right .strategy-last-trade {
+    display: block; /* Stack them */
+    line-height: 1.3;
+    color: var(--text-secondary);
+}
+.strategy-card-top-right .strategy-pnl {
+    font-weight: 500;
+}
+
+
+.strategy-card-bottom {
+    display: flex;
+    justify-content: space-between; /* Space between status and actions */
+    align-items: center;
+    margin-top: 8px; /* Space above the bottom row */
+    padding-top: 8px;
+    border-top: 1px solid var(--border-color);
+}
+
+.strategy-status { /* Status indicator */
+    font-size: 0.75em;
+    font-weight: bold;
+    padding: 3px 7px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    border: 1px solid transparent; /* Base border */
+}
+/* Status colors remain the same */
+.strategy-status.active { background-color: var(--status-active-bg); color: var(--green-positive); border-color: var(--green-positive);}
+.strategy-status.paused { background-color: var(--status-paused-bg); color: var(--accent-color); border-color: var(--accent-color);}
+/* ... other status styles ... */
+
+.strategy-actions { /* Container for icon buttons */
+    display: flex;
+    gap: 8px; /* Space between icon buttons */
+}
+
+.strategy-actions .icon-button { /* Styling for action icons */
+    font-size: 1.1em; /* Adjust icon size */
+    padding: 4px; /* Adjust padding for better click area */
+    line-height: 1; /* Helps with vertical alignment */
+    color: var(--text-secondary);
+    background-color: transparent;
+    border: 1px solid transparent; /* Can add border on hover/focus */
+    border-radius: 4px;
+}
+.strategy-actions .icon-button:hover {
+    color: var(--text-primary);
+    background-color: var(--quaternary-bg); /* Subtle hover */
+}
+.strategy-actions .toggle-strategy-btn.active-state { /* Specific color when strategy is active */
+    color: var(--green-positive);
+}
+.strategy-actions .toggle-strategy-btn.paused-state { /* Specific color when strategy is paused */
+    color: #b98900; /* Paused color */
+}
+.strategy-actions .delete-strategy-btn:hover {
+    color: var(--red-negative);
+}
+
+
+/* Bottom Panel & Table Styles */
+.bottom-panel.positions-orders-section { flex-basis: 30%; min-height: 150px; width: 100%; padding: 0; flex-grow: 1;}
+.bottom-panel.positions-orders-section .tabs { display: flex; border-bottom: 1px solid var(--border-color); background-color: var(--quaternary-bg); padding: 0 20px; flex-shrink: 0; }
+.tab-button { background: none; border: none; color: var(--text-secondary); padding: 10px 15px; cursor: pointer; font-size: 0.9em; border-bottom: 2px solid transparent; }
+.tab-button.active { color: var(--text-primary); border-bottom-color: var(--accent-color); font-weight: 600; }
+.tab-button:hover:not(.active) { color: var(--text-primary); }
+.bottom-panel.positions-orders-section .tab-content { display: none; overflow-y: auto; padding-left: 20px; flex-grow: 1; }
+.bottom-panel.positions-orders-section .tab-content.active { display: block; }
+.positions-orders-section table { width: 100%; border-collapse: collapse; font-size: 0.85em; }
+.positions-orders-section th, .positions-orders-section td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border-color); white-space: nowrap; }
+.positions-orders-section th { color: var(--text-secondary); font-weight: normal; position: sticky; top: 0; background-color: var(--quaternary-bg); z-index: 1; }
+.positions-orders-section td input[type="radio"] { cursor: pointer; }
+.action-close-long { color: var(--green-positive); font-weight: bold; }
+.action-close-short { color: var(--red-negative); font-weight: bold; }
+.action-buy { color: var(--blue-buy); font-weight: bold; }
+.action-sell { color: var(--orange-sell); font-weight: bold; }
+.status-active { color: var(--green-positive); }
+.status-open { color: var(--accent-color); }
+.delete-btn:hover { color: var(--red-negative); } /* For table delete button */
+.cancel-order-btn:hover { color: var(--red-negative); }
+.add-button { background-color: var(--accent-color); color: white; border: none; border-radius: 50%; width: 30px; height: 30px; font-size: 1.5em; line-height: 28px; text-align: center; cursor: pointer; }
+.add-button:hover { background-color: #0056b3; }
+.activity-list { list-style-type: none; padding-left: 0; }
+.activity-list li { margin-bottom: 10px; padding-bottom: 10px; border-bottom: 0px dashed var(--border-color); }
+.activity-list li:last-child { border-bottom: none; }
+.log-item { display: flex; align-items: center; margin-bottom: 4px; }
+.log-icon { margin-right: 8px; font-size: 1.1em; }
+.log-icon.info, .log-action.info { color: var(--accent-color); }
+.log-icon.warning, .log-action.warning { color: #ffc107; }
+.log-icon.error, .log-action.error { color: var(--red-negative); }
+.log-icon.critical, .log-action.critical {color: var(--red-negative); font-weight: bold;}
+.log-icon.important, .log-action.important {color: var(--green-positive);}
+.log-icon.debug, .log-action.debug {color: var(--text-secondary); font-size: 0.9em;}
+.log-message { flex-grow: 1; font-size: 0.9em; }
+.log-action {
+    font-size: 0.70em;
+    margin-left: 10px;
+    padding: 3px 8px; /* Add padding like strategy status */
+    border-radius: 4px; /* Add rounded corners */
+    text-decoration: none; /* Ensure no underline by default */
+    font-weight: 600; /* Make text bold like status */
+    text-transform: uppercase; /* Uppercase like status */
+    border: 0.5px solid; /* Base border */
+}
+.log-action:hover {
+    opacity: 0.8; /* Simple hover effect */
+}
+.log-timestamp { font-size: 0.75em; color: var(--text-secondary); display: block; margin-left: 20px; }
+.no-data-placeholder { color: var(--text-secondary); text-align: center; padding: 20px; font-style: italic; }
+.bottom-bar { display: flex; justify-content: space-between; align-items: center; padding: 8px 20px; background-color: var(--tertiary-bg); border-top: 1px solid var(--border-color); font-size: 0.8em; color: var(--text-primary); flex-shrink: 0; }

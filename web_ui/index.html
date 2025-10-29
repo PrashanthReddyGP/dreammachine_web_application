@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DreamMachine Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- TOP BAR -->
+        <header class="top-bar">
+            <div class="logo-section">
+                <img src="resources/bot_icon.png" alt="DreamMachine Logo" class="logo-icon">
+                <p style="font-weight: bold; margin-right: 10px;">DREAMMACHINE</p>
+                <span class="online-status">ONLINE</span>
+            </div>
+            <div class="workspace-controls">
+                <button class="icon-button" id="save-workspace-btn" title="Save Workspace">&#128190;</button>
+                <button class="icon-button" id="reset-workspace-btn" title="Reset Workspace">&#x21BA;</button>
+            </div>
+        </header>
+
+        <!-- CONTENT WRAPPER for main panels and bottom positions/orders panel -->
+        <div class="content-wrapper">
+            <!-- MAIN CONTENT AREA (Top three panels) -->
+            <main class="main-content-panels" id="main-content-area">
+                <!-- LEFT PANEL: Dashboard & API -->
+                <section class="panel left-panel" id="left-panel">
+                    <div class="panel-header">
+                        <h1>DASHBOARD</h1>
+                        <div class="dashboard-controls">
+                            <button id="dashboard-toggle-btn" class="icon-button dashboard-toggle-btn paused-state" title="Start Trading">
+                                <span style="color: #24ca4b;">&#9658;</span> <!-- Green Play icon -->
+                            </button>
+                        </div>
+                    </div>
+                    <p class="subtitle">Account overview</p>
+                    <hr class="panel-divider">
+                    <div class="panel-content-scrollable">
+                        <div class="api-configuration">
+                            <h2>API Configuration</h2>
+                            <form id="api-config-form">
+                                <div class="input-group" >
+                                    <label for="api-key">API Key</label>
+                                    <div class="input-with-icon">
+                                        <input type="password" id="api-key" value="********************************">
+                                        <button class="icon-button" id="refresh-api-btn" title="Refresh/Check Connection">&#x21bb;</button>
+                                    </div>
+                                </div>
+                                <div class="input-group">
+                                    <label for="secret-key">Secret Key</label>
+                                    <input type="password" id="secret-key" value="********************************">
+                                </div>
+                            </form>
+                        </div>
+                        <div class="balance-overview">
+                            <div class="balance-item">
+                                <span class="label">Current Balance</span>
+                                <span class="value amount" id="total_balance_amount">$1000.05</span>
+                            </div>
+                            <div class="balance-item">
+                                <span class="label">24h Realized PnL</span>
+                                <span class="value pnl-positive amount" id="realized_pnl_amount">$1.13</span>
+                            </div>
+                            <div class="balance-item">
+                                <span class="label">Transferable Amount</span>
+                                <span class="value amount" id="available_balance_amount">$892.26</span>
+                            </div>
+                            <div class="balance-item">
+                                <span class="label">Unrealized PnL</span>
+                                <span class="value pnl-positive amount" id="unrealized_pnl_amount">$11.86</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="resizer vertical-resizer" id="resizer-lm"></div> 
+
+                <!-- MIDDLE PANEL: Strategies -->
+                <section class="panel middle-panel" id="middle-panel">
+                    <div class="panel-header">
+                        <h1>STRATEGIES</h1>
+                        <button class="add-button" id="add-strategy-btn" title="Add new strategy">+</button>
+                    </div>
+                    <p class="subtitle">Manage trading strategies</p>
+                    <hr class="panel-divider">
+                    <div class="panel-content-scrollable strategies-container" id="strategies-list-container">
+                        <!-- Changed class and added ID -->
+                        <p class="no-data-placeholder" id="no-strategies-placeholder">No strategies configured. Click '+' to add one.</p>
+                        <!-- Strategy cards will be appended here by JS -->
+                    </div>
+                </section>
+
+                <div class="resizer vertical-resizer" id="resizer-mr"></div>
+
+                <!-- RIGHT PANEL: Activity Log -->
+                <section class="panel right-panel" id="right-panel">
+                    <div class="panel-header">
+                        <h1>ACTIVITY LOG</h1>
+                        <button class="icon-button" id="download-log-btn" title="Download Log">&#x2193;</button>
+                    </div>
+                    <p class="subtitle">Recent system activity and events</p>
+                    <hr class="panel-divider">
+                    <ul class="panel-content-scrollable activity-list" id="activity-list-ul">
+                        <li>
+                        </li>
+                    </ul>
+                </section>
+            </main>
+
+            <div class="resizer horizontal-resizer" id="resizer-main-bottom"></div>
+
+            <!-- BOTTOM PANEL: Positions & Orders -->
+            <section class="panel bottom-panel positions-orders-section" id="bottom-panel">
+                <div class="tabs">
+                    <button class="tab-button active" data-tab="positions">Positions</button>
+                    <button class="tab-button" data-tab="orders">Orders</button>
+                </div>
+                <div class="tab-content active" id="positions-content">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Symbol</th>
+                                <th>Trade Type</th>
+                                <th>Leverage</th>
+                                <th>Position Size</th>
+                                <th>Margin / Type</th>
+                                <th>PNL / ROI%</th>
+                                <th>Mark Price</th>
+                                <th>Entry Price</th>
+                                <th>Take Profit</th>
+                                <th>Stop Loss</th>
+                                <th>Liquidation Price</th>
+                                <th>Trade Time</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                    <p class="no-data-placeholder" style="display:none;">No open positions.</p>
+                </div>
+                <div class="tab-content" id="orders-content">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Pair</th>
+                                <th>Type</th>
+                                <th>Side</th>
+                                <th>Price</th>
+                                <th>Amount</th>
+                                <th>Filled</th>
+                                <th>Status</th>
+                                <th>Time</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                    <p class="no-data-placeholder">No open orders.</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- BOTTOM BAR (Status Bar) -->
+        <footer class="bottom-bar">
+            <span id="open-positions-count">Open Positions: -</span>
+            <span id="current-datetime">03/12/2025 00:00:00</span>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
